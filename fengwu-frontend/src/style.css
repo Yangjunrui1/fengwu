@@ -1,0 +1,725 @@
+:root {
+  --paper: #f8f2e7;
+  --paper-deep: #efe4d1;
+  --paper-light: var(--surface-solid);
+  --ink: #27231e;
+  --ink-soft: #70675b;
+  --line: rgba(84, 67, 46, 0.16);
+  --red: #9f2d22;
+  --red-deep: #762018;
+  --jade: #2f6656;
+  --gold: #b58a4a;
+  --song: "AR PL UMing CN", "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --kai: "AR PL UKai CN", "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  --serif: var(--song);
+  --sans: "Noto Sans CJK SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --seal: #a83226;
+  --frame: rgba(84, 67, 46, 0.22);
+  --surface: var(--surface);
+  --surface-soft: var(--surface-soft);
+  --surface-strong: var(--surface-strong);
+  --surface-solid: var(--surface-solid);
+  --surface-chip: var(--surface-chip);
+  --surface-sunk: var(--surface-sunk);
+  --surface-warm: var(--surface-warm);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  background:
+          radial-gradient(
+                  circle at 8% 6%,
+                  rgba(181, 138, 74, 0.12),
+                  transparent 25rem
+          ),
+          radial-gradient(
+                  circle at 94% 70%,
+                  rgba(47, 102, 86, 0.08),
+                  transparent 28rem
+          ),
+          var(--paper);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 绢纸颗粒：宋版书的纸面质感 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E"),
+          repeating-linear-gradient(
+                  92deg,
+                  rgba(120, 96, 62, 0.035) 0 1px,
+                  transparent 1px 5px
+          );
+}
+
+.app-shell,
+.site-header {
+  position: relative;
+  z-index: 1;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+}
+
+.container {
+  width: min(1220px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.page-container {
+  padding-top: 42px;
+  padding-bottom: 80px;
+}
+
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.page-heading h1,
+.page-heading h2 {
+  margin: 0;
+  font-family: var(--kai);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.page-heading h1 {
+  font-size: clamp(32px, 4vw, 52px);
+}
+
+.page-heading p {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  line-height: 1.8;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+}
+
+.eyebrow::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  transform: rotate(45deg);
+  opacity: 0.75;
+}
+
+.section-title {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 64px 0 28px;
+}
+
+.section-title h2 {
+  margin: 0;
+  font-family: var(--kai);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.section-title p {
+  max-width: 540px;
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.8;
+}
+
+.section-link {
+  color: var(--red);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.section-link::after {
+  content: " →";
+}
+
+.ink-button,
+.outline-button,
+.ghost-button,
+.danger-button {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.ink-button {
+  color: #fffaf1;
+  background: var(--red);
+  box-shadow: 0 9px 24px rgba(159, 45, 34, 0.18);
+}
+
+.ink-button:hover {
+  background: var(--red-deep);
+  transform: translateY(-1px);
+}
+
+.outline-button {
+  color: var(--ink);
+  background: transparent;
+  border-color: var(--ink);
+}
+
+.outline-button:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.ghost-button {
+  color: var(--ink-soft);
+  background: rgba(255, 255, 255, 0.55);
+  border-color: var(--line);
+}
+
+.danger-button {
+  color: var(--red);
+  background: rgba(159, 45, 34, 0.07);
+  border-color: rgba(159, 45, 34, 0.22);
+}
+
+.ink-button.small,
+.outline-button.small,
+.ghost-button.small,
+.danger-button.small {
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+.text-button {
+  padding: 5px;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  color: var(--red);
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 8px 30px rgba(76, 52, 28, 0.05);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-header h2,
+.panel-header h3 {
+  margin: 0;
+  font-family: var(--serif);
+}
+
+.panel-body {
+  padding: 24px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.form-field {
+  min-width: 0;
+}
+
+.form-field.full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea,
+.toolbar input,
+.toolbar select {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 1px;
+  outline: none;
+}
+
+.form-field textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.65;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: rgba(159, 45, 34, 0.5);
+  box-shadow: 0 0 0 3px rgba(159, 45, 34, 0.07);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.data-table th {
+  color: var(--ink-soft);
+  background: rgba(239, 228, 209, 0.42);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 9px;
+  color: #725d38;
+  background: #f2e7ce;
+  border-radius: 20px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.notice {
+  padding: 12px 14px;
+  color: #765525;
+  background: #f7ead1;
+  border-left: 3px solid var(--gold);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.notice.error {
+  color: var(--red);
+  background: rgba(159, 45, 34, 0.07);
+  border-color: var(--red);
+}
+
+.notice.success {
+  color: var(--jade);
+  background: #dce8df;
+  border-color: var(--jade);
+}
+
+.empty-state {
+  min-height: 280px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  padding: 36px 20px;
+  text-align: center;
+  border: 1px dashed rgba(84, 67, 46, 0.25);
+  background: rgba(255, 253, 248, 0.45);
+}
+
+.empty-state h3 {
+  margin: 0;
+  font-family: var(--serif);
+}
+
+.empty-state p {
+  margin: 10px 0 20px;
+  color: var(--ink-soft);
+}
+
+.loading-block {
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+@media (max-width: 1000px) {
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-field.full {
+    grid-column: auto;
+  }
+
+  .page-heading,
+  .section-title {
+    display: block;
+  }
+}
+
+/* ---------- 宋版书：四周双边 ---------- */
+.book-frame,
+.product-card,
+.filters,
+.panel,
+.story-panel,
+.market-header,
+.hero-visual,
+.login-card,
+.auth-card {
+  box-shadow:
+          inset 0 0 0 3px var(--surface-strong),
+          inset 0 0 0 4px var(--frame);
+}
+
+/* 鱼尾分隔：宋版书版心的鱼尾记号 */
+.book-rule {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 46px 0;
+  color: rgba(120, 96, 62, 0.55);
+}
+
+.book-rule::before,
+.book-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(120, 96, 62, 0.35),
+          transparent
+  );
+}
+
+.book-rule span {
+  font-family: var(--kai);
+  font-size: 13px;
+  letter-spacing: 0.4em;
+  color: rgba(120, 96, 62, 0.75);
+}
+
+
+/* ---------- 标题：题写感（楷体） ---------- */
+.hero-copy h1,
+.market-header h1,
+.detail-info h1,
+.section-title h2,
+.reviews-head h2,
+.page-heading h1,
+.product-card h3,
+.panel-title,
+.merchant-nav strong {
+  font-family: var(--kai) !important;
+  letter-spacing: 0.02em;
+}
+
+/* ============================================================
+   州桥夜市：夜间模式（灯笼暖光 + 墨色绢底）
+   ============================================================ */
+:root[data-theme="night"] {
+  --paper: #14181a;
+  --paper-deep: #1b2123;
+  --paper-light: #222a2c;
+  --ink: #ece2d3;
+  --ink-soft: #a89c8a;
+  --line: rgba(236, 226, 211, 0.14);
+  --frame: rgba(236, 226, 211, 0.18);
+  --red: #d9634b;
+  --red-deep: #b8483a;
+  --jade: #8ab3a6;
+  --gold: #d7ab68;
+  --seal: #c9533c;
+  --surface: rgba(34, 42, 44, 0.72);
+  --surface-soft: rgba(30, 37, 39, 0.6);
+  --surface-strong: rgba(40, 49, 52, 0.94);
+  --surface-solid: #222a2c;
+  --surface-chip: #2b3437;
+  --surface-sunk: #283033;
+  --surface-warm: #1e2527;
+  --tint-jade: #253430;
+  --tint-warm: #2a3134;
+}
+
+:root[data-theme="night"] body {
+  background:
+          radial-gradient(
+                  circle at 10% 6%,
+                  rgba(214, 120, 60, 0.18),
+                  transparent 26rem
+          ),
+          radial-gradient(
+                  circle at 90% 72%,
+                  rgba(96, 146, 132, 0.14),
+                  transparent 30rem
+          ),
+          var(--paper);
+}
+
+:root[data-theme="night"] body::before {
+  opacity: 0.24;
+  mix-blend-mode: screen;
+}
+
+:root[data-theme="night"] .site-header {
+  background: rgba(20, 24, 26, 0.94);
+  border-bottom-color: var(--line);
+}
+
+:root[data-theme="night"] .top-line {
+  background: #6d1c16;
+}
+
+:root[data-theme="night"] .search-input,
+:root[data-theme="night"] .market-search input,
+:root[data-theme="night"] .panel-hint,
+:root[data-theme="night"] .word-chip,
+:root[data-theme="night"] .filter-chip,
+:root[data-theme="night"] .sort-group button,
+:root[data-theme="night"] .season-chip,
+:root[data-theme="night"] .search-clear {
+  color: var(--ink-soft);
+}
+
+:root[data-theme="night"] .sort-group {
+  background: var(--surface-chip);
+}
+
+:root[data-theme="night"] .hero {
+  background:
+          linear-gradient(
+                  110deg,
+                  rgba(20, 25, 27, 0.98),
+                  rgba(40, 46, 46, 0.72)
+          ),
+          repeating-linear-gradient(
+                  90deg,
+                  transparent 0 80px,
+                  rgba(236, 226, 211, 0.04) 80px 81px
+          );
+  border-bottom-color: var(--line);
+}
+
+:root[data-theme="night"] .quote-text,
+:root[data-theme="night"] .season-card h3 {
+  color: var(--ink);
+}
+
+:root[data-theme="night"] .city-map > rect {
+  fill: #1b2224 !important;
+}
+
+:root[data-theme="night"] .city-map .map-water-label {
+  fill: #7fa9a0;
+}
+
+:root[data-theme="night"] .city-map .city-name {
+  fill: rgba(236, 226, 211, 0.4);
+}
+
+:root[data-theme="night"] .city-map {
+  color: #b8a98f;
+}
+
+:root[data-theme="night"] .city-map .landmark .dot {
+  fill: rgba(34, 42, 44, 0.9);
+}
+
+:root[data-theme="night"] .map-wrap,
+:root[data-theme="night"] .season-grid {
+  box-shadow:
+          inset 0 0 0 4px rgba(30, 37, 39, 0.9),
+          inset 0 0 0 5px var(--frame);
+}
+
+:root[data-theme="night"] .hero-visual {
+  box-shadow:
+          inset 0 0 0 4px rgba(30, 37, 39, 0.9),
+          inset 0 0 0 5px var(--frame);
+}
+
+:root[data-theme="night"] .ink-button {
+  color: var(--paper);
+}
+
+:root[data-theme="night"] .theme-toggle {
+  color: var(--ink-soft);
+}
+
+/* 夜间模式：站头与通用控件的深色适配 */
+:root[data-theme="night"] .brand-copy strong,
+:root[data-theme="night"] .main-nav a,
+:root[data-theme="night"] .circle-link,
+:root[data-theme="night"] .user-name,
+:root[data-theme="night"] .logout-button,
+:root[data-theme="night"] .outline-button {
+  color: var(--ink);
+}
+
+:root[data-theme="night"] .brand-copy small {
+  color: var(--ink-soft);
+}
+
+:root[data-theme="night"] .main-nav a:hover,
+:root[data-theme="night"] .main-nav a.router-link-exact-active {
+  color: var(--red);
+}
+
+:root[data-theme="night"] .outline-button,
+:root[data-theme="night"] .circle-link,
+:root[data-theme="night"] .theme-toggle {
+  border-color: var(--line);
+}
+
+:root[data-theme="night"] .ink-button {
+  color: #fdf3e3;
+}
+
+:root[data-theme="night"] .market-header {
+  background: #22322a;
+}
+
+:root[data-theme="night"] .product-card h3,
+:root[data-theme="night"] .product-bottom strong {
+  color: var(--ink);
+}

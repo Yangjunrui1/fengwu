@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700">
+  <defs><radialGradient id="glow"><stop stop-color="#ffe7a6"/><stop offset="1" stop-color="#d98c4d"/></radialGradient></defs>
+  <rect width="800" height="700" fill="#3b453c"/>
+  <circle cx="400" cy="295" r="250" fill="#f1d392" opacity=".08"/>
+  <g transform="translate(400 30)">
+    <path d="M0 30v72" stroke="#a57947" stroke-width="7"/>
+    <path d="M-185 115Q0 30 185 115" fill="none" stroke="#a57947" stroke-width="8"/>
+    <path d="M-170 115h340l-55 385H-115z" fill="url(#glow)" stroke="#8d342c" stroke-width="3"/>
+    <g fill="none" stroke="#a23a2d" stroke-width="5" opacity=".85">
+      <path d="M-140 194c55-31 101-31 145 0s91 31 137 0"/>
+      <path d="M-110 294c44-25 81-25 115 0s72 25 110 0"/>
+      <path d="M-85 392c36-21 66-21 94 0s58 21 91 0"/>
+    </g>
+    <g fill="#9e392c">
+      <circle cx="-125" cy="235" r="17"/><circle cx="121" cy="235" r="17"/>
+      <circle cx="-90" cy="335" r="14"/><circle cx="88" cy="335" r="14"/>
+      <circle cx="-62" cy="430" r="12"/><circle cx="60" cy="430" r="12"/>
+    </g>
+    <path d="M-75 500h150v34H-75z" fill="#7d5137"/>
+    <path d="M-115 534h230v18H-115z" fill="#a33b2e"/>
+  </g>
+  <g font-family="serif" fill="#e7d3ad"><text x="70" y="84" font-size="22" letter-spacing="8">剪纸光影灯</text><text x="540" y="640" font-size="13" letter-spacing="4">朱仙镇 · 四时花鸟</text></g>
+</svg>
+

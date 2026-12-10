@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760">
+  <defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d4d9c0"/><stop offset="1" stop-color="#a9804e"/></linearGradient></defs>
+  <rect width="1200" height="760" fill="url(#f)"/>
+  <g opacity=".13" stroke="#23483a" fill="none">
+    <path d="M40 620c200-180 400-180 600 0s360 180 540 0" stroke-width="2"/>
+    <circle cx="170" cy="180" r="110"/><circle cx="970" cy="160" r="180"/>
+  </g>
+  <g transform="translate(120 205)">
+    <ellipse cx="480" cy="440" rx="400" ry="60" fill="#60482f" opacity=".25"/>
+    <g transform="translate(70 65)">
+      <rect width="330" height="335" fill="#b94433"/>
+      <rect x="22" y="22" width="286" height="291" fill="none" stroke="#edcd94" stroke-width="3"/>
+      <circle cx="165" cy="140" r="83" fill="#e1bd7b"/>
+      <path d="M104 154c35-71 89-71 123 0-42 52-88 52-123 0z" fill="#ffedc4"/>
+      <g font-family="serif" fill="#f3d9a8" font-size="22" letter-spacing="6"><text x="74" y="65">东京食礼</text><text x="100" y="275">花生糕</text></g>
+    </g>
+    <g transform="translate(480 20)">
+      <ellipse cx="245" cy="210" rx="220" ry="52" fill="#365a4d"/>
+      <path d="M75 180h340l-40 205H116z" fill="#ebd6af"/>
+      <path d="M95 187h300l-33 165H128z" fill="#bf8d50" opacity=".55"/>
+      <g fill="#f1d592"><circle cx="160" cy="195" r="36"/><circle cx="232" cy="188" r="43"/><circle cx="310" cy="200" r="33"/></g>
+      <path d="M120 181c44-72 95-68 139-4s90 68 136 2" fill="none" stroke="#fff0ce" stroke-width="20" opacity=".35"/>
+    </g>
+  </g>
+</svg>
+

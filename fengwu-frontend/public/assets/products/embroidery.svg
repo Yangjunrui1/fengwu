@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700">
+  <defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8dfce"/><stop offset="1" stop-color="#c6a77d"/></linearGradient></defs>
+  <rect width="800" height="700" fill="url(#b)"/>
+  <pattern id="p" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M0 42h42M42 0v42" stroke="#694b36" stroke-opacity=".07"/></pattern>
+  <rect width="800" height="700" fill="url(#p)"/>
+  <g transform="translate(240 55)">
+    <rect width="320" height="565" rx="5" fill="#f9f2e4" stroke="#74513b" stroke-width="5"/>
+    <circle cx="160" cy="235" r="120" fill="none" stroke="#a73d2f" stroke-width="2" stroke-dasharray="4 6"/>
+    <g transform="translate(160 230)" fill="none">
+      <ellipse rx="32" ry="92" stroke="#ad4c3b" stroke-width="6"/>
+      <ellipse rx="32" ry="92" transform="rotate(60)" stroke="#d09c56" stroke-width="6"/>
+      <ellipse rx="32" ry="92" transform="rotate(120)" stroke="#4e7766" stroke-width="6"/>
+      <circle r="19" fill="#d4a95f"/>
+    </g>
+    <path d="M160 75v-45" stroke="#8c6e4d" stroke-width="5"/>
+    <circle cx="160" cy="22" r="11" fill="none" stroke="#8c6e4d" stroke-width="3"/>
+    <path d="M160 347v70M160 420l-22 25 22 22 22-22z" fill="#a23a2e" stroke="#a23a2e"/>
+    <g font-family="serif" fill="#734d37" text-anchor="middle">
+      <text x="160" y="490" font-size="23" letter-spacing="7">宋莲双面绣</text>
+      <text x="160" y="520" font-size="12" letter-spacing="4" opacity=".68">一针一线 · 皆有清风</text>
+    </g>
+  </g>
+</svg>
+

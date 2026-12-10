@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700">
+  <defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dfe5cf"/><stop offset="1" stop-color="#8daa91"/></linearGradient></defs>
+  <rect width="800" height="700" fill="url(#b)"/>
+  <circle cx="630" cy="120" r="92" fill="#f7eccb" opacity=".48"/>
+  <g stroke="#456753" stroke-width="4" fill="none" opacity=".8">
+    <path d="M160 660c8-200 40-350 92-470"/>
+    <path d="M212 330c-44-35-69-73-74-114M221 270c48-23 82-55 103-96M188 440c-54-9-93-34-118-68"/>
+  </g>
+  <g fill="#f6e7a6">
+    <g transform="translate(172 228) scale(.8)"><ellipse rx="21" ry="52"/><ellipse rx="21" ry="52" transform="rotate(72)"/><ellipse rx="21" ry="52" transform="rotate(144)"/><ellipse rx="21" ry="52" transform="rotate(216)"/><ellipse rx="21" ry="52" transform="rotate(288)"/><circle r="17" fill="#c38d39"/></g>
+    <g transform="translate(333 188) scale(.72)"><ellipse rx="21" ry="52"/><ellipse rx="21" ry="52" transform="rotate(72)"/><ellipse rx="21" ry="52" transform="rotate(144)"/><ellipse rx="21" ry="52" transform="rotate(216)"/><ellipse rx="21" ry="52" transform="rotate(288)"/><circle r="17" fill="#c38d39"/></g>
+  </g>
+  <g transform="translate(315 205)">
+    <ellipse cx="210" cy="385" rx="185" ry="35" fill="#3a5548" opacity=".23"/>
+    <path d="M35 155h350l-45 220H80z" fill="#f5eedf" stroke="#536e5b" stroke-width="4"/>
+    <path d="M42 180h338l-36 163H82z" fill="#d6b45f" opacity=".55"/>
+    <g transform="translate(160 245) scale(.7)" fill="#f7e8a3"><ellipse rx="22" ry="50"/><ellipse rx="22" ry="50" transform="rotate(72)"/><ellipse rx="22" ry="50" transform="rotate(144)"/><ellipse rx="22" ry="50" transform="rotate(216)"/><ellipse rx="22" ry="50" transform="rotate(288)"/><circle r="14" fill="#b88134"/></g>
+    <path d="M58 155c-6-45 16-77 62-95 27-10 47-24 61-46 18 29 48 43 83 51 44 10 66 43 57 90" fill="#f8f1e3" stroke="#5c7563" stroke-width="4"/>
+  </g>
+  <g font-family="serif" fill="#315747">
+    <text x="430" y="560" font-size="25" letter-spacing="8">黄河胎菊</text>
+    <text x="430" y="592" font-size="13" letter-spacing="4" opacity=".72">清雅花香 · 淡金茶汤</text>
+  </g>
+</svg>
+

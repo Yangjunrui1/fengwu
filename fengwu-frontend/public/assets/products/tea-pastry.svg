@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700">
+  <defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e6dfce"/><stop offset="1" stop-color="#b69772"/></linearGradient></defs>
+  <rect width="800" height="700" fill="url(#b)"/>
+  <g opacity=".1" fill="none" stroke="#583e2e" stroke-width="2"><circle cx="150" cy="120" r="100"/><circle cx="690" cy="570" r="150"/></g>
+  <g transform="translate(100 135)">
+    <rect x="35" y="45" width="530" height="360" fill="#4b3026"/>
+    <rect x="55" y="65" width="490" height="320" fill="#b54433"/>
+    <g>
+      <circle cx="180" cy="195" r="68" fill="#f3d9a8" stroke="#9e7141" stroke-width="2"/>
+      <circle cx="340" cy="175" r="72" fill="#f0d7a5" stroke="#9e7141" stroke-width="2"/>
+      <circle cx="490" cy="205" r="61" fill="#f3d9a8" stroke="#9e7141" stroke-width="2"/>
+    </g>
+    <g fill="none" stroke="#c2834a" stroke-width="3">
+      <path d="M180 132c-18 37-18 88 0 125M123 195c31-22 77-22 114 0M340 108c-23 34-23 98 0 133M273 175c37-20 91-20 134 0M490 150c-18 30-18 79 0 110M433 205c28-19 74-19 112 0"/>
+    </g>
+    <g fill="#4e765f">
+      <path d="M147 115c-28-25-17-50 6-57 24 14 24 35-6 57zM313 93c-22-25-9-48 14-51 19 17 14 36-14 51zM475 134c-25-21-16-44 4-51 22 11 23 31-4 51z"/>
+    </g>
+    <g font-family="serif" fill="#ecd0a0" text-anchor="middle"><text x="300" y="345" font-size="24" letter-spacing="8">宋宴茶果子</text><text x="300" y="372" font-size="11" letter-spacing="4">六枚手作 · 茶席小景</text></g>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700">
+  <rect width="800" height="700" fill="#d8d8c4"/>
+  <g opacity=".12" fill="none" stroke="#345646" stroke-width="2"><circle cx="125" cy="115" r="85"/><circle cx="690" cy="575" r="140"/></g>
+  <g transform="translate(120 90)">
+    <ellipse cx="280" cy="535" rx="290" ry="48" fill="#4a5f51" opacity=".2"/>
+    <path d="M60 165h440v350H60z" fill="#3a6251"/>
+    <path d="M80 185h400v310H80z" fill="none" stroke="#d7bc84" stroke-width="3"/>
+    <path d="M60 265h440" stroke="#d7bc84" stroke-width="2" opacity=".6"/>
+    <g font-family="serif" fill="#e6cfa3" text-anchor="middle">
+      <text x="280" y="240" font-size="30" letter-spacing="10">菊韵茶礼</text>
+      <text x="280" y="390" font-size="16" letter-spacing="5">黄河之畔 · 清润一盏</text>
+    </g>
+    <g transform="translate(280 420)" fill="#edd190">
+      <ellipse rx="18" ry="45"/><ellipse rx="18" ry="45" transform="rotate(72)"/><ellipse rx="18" ry="45" transform="rotate(144)"/><ellipse rx="18" ry="45" transform="rotate(216)"/><ellipse rx="18" ry="45" transform="rotate(288)"/><circle r="12" fill="#b98539"/>
+    </g>
+    <rect x="235" y="127" width="90" height="38" fill="#b23f30"/>
+  </g>
+</svg>
+

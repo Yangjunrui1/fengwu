@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700">
+  <rect width="800" height="700" fill="#d9c7a6"/>
+  <g transform="translate(105 55)">
+    <rect width="590" height="590" fill="#f1e5ce" stroke="#6e4834" stroke-width="4"/>
+    <rect x="30" y="30" width="530" height="530" fill="#a93629"/>
+    <circle cx="295" cy="230" r="130" fill="#ddb36c"/>
+    <path d="M165 242c-35-101 35-188 130-198 96 10 166 97 130 198-49 77-211 80-260 0z" fill="#e7c78a"/>
+    <path d="M182 170c77-63 144-45 223 2" stroke="#343b30" stroke-width="23" fill="none" stroke-linecap="round"/>
+    <g fill="#353326"><ellipse cx="246" cy="226" rx="18" ry="25"/><ellipse cx="345" cy="226" rx="18" ry="25"/></g>
+    <path d="M260 298c27 18 58 18 86-2" stroke="#7b392d" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M116 390c23 126 90 155 179 155 93 0 160-29 185-155z" fill="#3f6657"/>
+    <path d="M177 394c19 84 56 118 118 118 63 0 102-36 120-118z" fill="#d0ac6b"/>
+    <g font-family="serif" fill="#eccb92" font-size="20" letter-spacing="8"><text x="55" y="72">镇宅平安</text><text x="430" y="72">岁岁有余</text></g>
+  </g>
+</svg>
+

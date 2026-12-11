@@ -1,3 +1,6 @@
+SET NAMES utf8mb4;
+SET character_set_client = utf8mb4;
+
 CREATE TABLE IF NOT EXISTS users (
     id BIGINT PRIMARY KEY AUTO_INCREMENT,
     username VARCHAR(50) NOT NULL UNIQUE,

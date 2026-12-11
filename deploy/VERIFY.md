@@ -59,4 +59,5 @@ $ docker exec fengwu-mysql mysql --default-character-set=utf8mb4 -ufengwu -pfeng
 | 拉取 `mysql:8.0` 超时 | 国内访问 docker.io 受限 | 使用镜像源 `docker.m.daocloud.io` 拉取后重打标签 |
 | 数据库内中文乱码（`å®‹èŽ²…`） | 容器 `LANG` 未设置，初始化时 `character_set_client=latin1`，UTF-8 被当作 latin1 二次编码 | 初始化 SQL 首行加 `SET NAMES utf8mb4;`，compose 增加 `LANG: C.UTF-8`，`docker compose down -v` 重新初始化 |
 | 宿主机 8080/3306 被占 | 本机已有 MySQL 与开发服务 | mysql 映射到 3307、redis 6380 |
-| `docker ps` 提示 permission denied | 新加 docker 组未在当前会话生效 | `sg docker -c "..."` 或重新登录 |
+| `docker ps` 提示 permission denied | 新加 docker 组未在当前会话生效 | `start.sh` 自动切组；或 `sg docker -c "..."` / 重新登录 |
+| 页面商品图显示破图、控制台 403 | 静态文件权限为 600，容器内 nginx 非 root 读不到 | `chmod -R a+rX fengwu-frontend/dist`（`start.sh` 已自动执行） |

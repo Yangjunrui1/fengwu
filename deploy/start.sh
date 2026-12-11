@@ -23,6 +23,9 @@ if [ ! -f ../fengwu-frontend/dist/index.html ]; then
     || { echo "前端构建失败，请手动执行 cd ../fengwu-frontend && npm install && npm run build"; exit 1; }
 fi
 
+# 静态资源需对容器内 nginx 用户可读，否则图片 403（破图）
+chmod -R a+rX ../fengwu-frontend/dist 2>/dev/null || true
+
 DC="docker compose"
 command -v docker >/dev/null || { echo "未检测到 docker，请先安装 Docker"; exit 1; }
 docker compose version >/dev/null 2>&1 || DC="docker-compose"

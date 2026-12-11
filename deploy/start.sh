@@ -3,6 +3,16 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+# 当前会话可能还没加载 docker 组权限：自动用 sg 切组重跑自身
+if ! docker info >/dev/null 2>&1; then
+  if command -v sg >/dev/null 2>&1 &&      getent group docker 2>/dev/null | awk -F: '{print $4}' | tr ',' '\n' | grep -qx "$(id -un)"; then
+    echo "==> 当前会话未加载 docker 组权限，自动切换后重试"
+    exec sg docker -c "$(printf '%q ' "$0" "$@")"
+  fi
+  echo "无法访问 Docker（permission denied）：请重新登录，或执行 sg docker -c './start.sh'" >&2
+  exit 1
+fi
+
 [ -f .env ] || { cp .env.example .env; echo "已生成 .env，请按需修改后重跑"; exit 1; }
 [ -f fengwu-backend-1.0.0.jar ] || { echo "缺少 jar：请先执行 cd ../fengwu-backend && ./mvnw -DskipTests package 并复制到本目录"; exit 1; }
 

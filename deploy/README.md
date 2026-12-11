@@ -39,6 +39,19 @@ docker compose exec mysql mysql -ufengwu -pfengwu123 -e "use fengwu_site; show t
 ./stop.sh
 ```
 
+## 访问地址
+
+| 服务 | 地址 | 说明 |
+|---|---|---|
+| 前台网站 | http://127.0.0.1/ | nginx 托管前端 + 反向代理 /api |
+| 后端接口 | http://127.0.0.1:8080/api | 直接访问 JSON |
+| MySQL | 127.0.0.1:3307 | 用户 fengwu / fengwu123，库 fengwu_site |
+| Redis | 127.0.0.1:6380 | 预留，当前业务未使用 |
+
+局域网内其它设备访问：`http://<本机IP>/`（如 http://10.4.125.41/）。
+
+演示账号：`admin/admin123`（管理后台）、`merchant1/merchant123`（商家）、`user1/user123`（用户）。
+
 ## 说明
 
 - 宿主机端口：app `8080`、mysql `3307`（避免与本机 3306 冲突）、redis `6380`。

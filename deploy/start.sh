@@ -16,6 +16,13 @@ fi
 [ -f .env ] || { cp .env.example .env; echo "已生成 .env，请按需修改后重跑"; exit 1; }
 [ -f fengwu-backend-1.0.0.jar ] || { echo "缺少 jar：请先执行 cd ../fengwu-backend && ./mvnw -DskipTests package 并复制到本目录"; exit 1; }
 
+# 前端 dist 不存在时自动构建（首次）
+if [ ! -f ../fengwu-frontend/dist/index.html ]; then
+  echo "==> 未找到前端产物，开始构建"
+  ( cd ../fengwu-frontend && { [ -d node_modules ] || npm install; } && npm run build ) \
+    || { echo "前端构建失败，请手动执行 cd ../fengwu-frontend && npm install && npm run build"; exit 1; }
+fi
+
 DC="docker compose"
 command -v docker >/dev/null || { echo "未检测到 docker，请先安装 Docker"; exit 1; }
 docker compose version >/dev/null 2>&1 || DC="docker-compose"
@@ -33,5 +40,6 @@ done
 
 $DC ps
 echo
-echo "接口示例: curl http://127.0.0.1:8080/api/public/overview"
+echo "网页: http://127.0.0.1/          （前端 + 接口，80 端口）"
+echo "接口: http://127.0.0.1:8080/api/public/overview"
 echo "演示账号: admin/admin123  merchant1/merchant123  user1/user123"

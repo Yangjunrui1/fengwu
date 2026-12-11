@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import request from '../api/request'
+import { confirmDialog, toast } from '../utils/dialog'
 
 const router = useRouter()
 const items = ref([])
@@ -32,7 +33,7 @@ async function loadCart() {
   try {
     items.value = await request.get('/user/cart')
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   } finally {
     loading.value = false
   }
@@ -49,7 +50,7 @@ async function updateItem(item, changes) {
 
     await loadCart()
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   } finally {
     busyId.value = null
   }
@@ -66,7 +67,15 @@ async function changeQuantity(item, delta) {
 }
 
 async function removeItem(item) {
-  if (!window.confirm(`确定移除“${item.name}”吗？`)) {
+  const confirmed = await confirmDialog({
+    title: '移出购物篮',
+    message: `确定要移除“${item.name}”吗？`,
+    okText: '移除',
+    cancelText: '再想想',
+    danger: true
+  })
+
+  if (!confirmed) {
     return
   }
 
@@ -74,7 +83,7 @@ async function removeItem(item) {
     await request.delete(`/user/cart/${item.id}`)
     await loadCart()
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   }
 }
 
@@ -93,13 +102,13 @@ async function toggleAll() {
 
     await loadCart()
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   }
 }
 
 function checkout() {
   if (!selectedItems.value.length) {
-    window.alert('请先选择要结算的商品')
+    toast('请先选择要结算的商品')
     return
   }
 
@@ -136,7 +145,7 @@ onMounted(loadCart)
       <h3>购物篮还是空的</h3>
       <p>去市集里找一件带着开封故事的小物吧。</p>
       <RouterLink to="/products" class="ink-button">
-        去挑一件
+        去风物市集逛逛
       </RouterLink>
     </div>
 

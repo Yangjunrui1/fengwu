@@ -2,6 +2,7 @@
 import { onMounted, reactive, ref } from 'vue'
 import request from '../api/request'
 import { useAuthStore } from '../stores/auth'
+import { toast } from '../utils/dialog'
 
 const auth = useAuthStore()
 
@@ -71,7 +72,7 @@ async function loadActive() {
       await loadShop()
     }
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   } finally {
     loading.value = false
   }
@@ -120,7 +121,7 @@ async function saveProduct() {
     showProductForm.value = false
     await loadProducts()
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   }
 }
 
@@ -131,7 +132,7 @@ async function submitProduct(item) {
     )
     await loadProducts()
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   }
 }
 
@@ -153,7 +154,7 @@ async function ship(order) {
 
     await loadOrders()
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   }
 }
 
@@ -172,7 +173,7 @@ async function reply(item) {
 
     await loadReviews()
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   }
 }
 

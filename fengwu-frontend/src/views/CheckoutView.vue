@@ -2,6 +2,7 @@
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import request from '../api/request'
+import { successDialog, toast } from '../utils/dialog'
 
 const router = useRouter()
 
@@ -59,13 +60,13 @@ async function createAddress() {
     await loadAddresses()
     addressId.value = id
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   }
 }
 
 async function submitOrder() {
   if (!addressId.value) {
-    window.alert('请先填写收货地址')
+    toast('请先填写收货地址')
     return
   }
 
@@ -82,13 +83,31 @@ async function submitOrder() {
 
     sessionStorage.removeItem('fengwu_checkout')
 
-    window.alert(
-        `已创建${orders.length}笔订单，请在订单页完成模拟支付`
-    )
+    const orderNos = (orders || [])
+        .map((item) => item.orderNo || item.order_no)
+        .filter(Boolean)
 
-    router.push('/orders')
+    await successDialog({
+      title: '下单成功',
+      message: orders.length > 1
+          ? `已按店铺拆分为 ${orders.length} 笔订单，请在订单页完成模拟支付。`
+          : '订单已创建，请在订单页完成模拟支付。',
+      detail: orderNos.length
+          ? `订单号：${orderNos.join('、')}`
+          : `共 ${orders.length} 笔订单`,
+      actions: [
+        { text: '继续逛风物', value: 'stay' },
+        { text: '去订单页支付', value: 'orders', primary: true }
+      ]
+    }).then((choice) => {
+      if (choice === 'orders') {
+        router.push('/orders')
+      } else {
+        router.push('/products')
+      }
+    })
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   } finally {
     submitting.value = false
   }

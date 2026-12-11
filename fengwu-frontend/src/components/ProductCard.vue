@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import request from '../api/request'
 import { useAuthStore } from '../stores/auth'
 import { categoryColor } from '../utils/palette'
+import { toast } from '../utils/dialog'
 
 const props = defineProps({
   product: {
@@ -73,7 +74,7 @@ async function addToCart() {
   }
 
   if (auth.role === 'ADMIN') {
-    window.alert('管理员账号不参与前台交易')
+    toast('管理员账号不参与前台交易')
     return
   }
 
@@ -85,7 +86,7 @@ async function addToCart() {
       quantity: 1
     })
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   } finally {
     loading.value = false
   }

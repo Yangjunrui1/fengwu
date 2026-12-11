@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import request from '../api/request'
+import { confirmDialog, toast } from '../utils/dialog'
 
 const orders = ref([])
 const loading = ref(true)
@@ -34,7 +35,7 @@ async function loadOrders() {
       }
     })
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   } finally {
     loading.value = false
   }
@@ -47,7 +48,15 @@ async function action(order, type) {
     confirm: '确认已经收到商品吗？'
   }
 
-  if (!window.confirm(messages[type])) {
+  const confirmed = await confirmDialog({
+    title: type === 'cancel' ? '取消订单' : '确认收货',
+    message: messages[type],
+    okText: type === 'cancel' ? '取消订单' : '确认收货',
+    cancelText: '返回',
+    danger: type === 'cancel'
+  })
+
+  if (!confirmed) {
     return
   }
 
@@ -57,7 +66,7 @@ async function action(order, type) {
     await request.post(`/user/orders/${order.id}/${type}`)
     await loadOrders()
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   } finally {
     busyId.value = null
   }
@@ -79,7 +88,7 @@ async function review(item) {
   )
 
   if (!content || content.trim().length < 5) {
-    window.alert('评价内容不能少于5个字')
+    toast('评价内容不能少于5个字')
     return
   }
 
@@ -92,10 +101,10 @@ async function review(item) {
         }
     )
 
-    window.alert('评价发布成功')
+    toast('评价发布成功')
     await loadOrders()
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   }
 }
 

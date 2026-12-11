@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import request from '../api/request'
 import { useAuthStore } from '../stores/auth'
+import { toast } from '../utils/dialog'
 
 const route = useRoute()
 const router = useRouter()
@@ -84,7 +85,7 @@ function requireTradePermission() {
   }
 
   if (auth.role === 'ADMIN') {
-    window.alert('管理员账号不参与前台交易')
+    toast('管理员账号不参与前台交易')
     return false
   }
 
@@ -104,9 +105,9 @@ async function addToCart() {
       quantity: quantity.value
     })
 
-    window.alert('已经加入购物篮')
+    toast('已经加入购物篮')
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   } finally {
     busy.value = false
   }
@@ -152,7 +153,7 @@ async function toggleFavorite() {
       favorite.value = true
     }
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   }
 }
 

@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
 import request from '../api/request'
+import { toast } from '../utils/dialog'
 
 const activeTab = ref('dashboard')
 const loading = ref(true)
@@ -77,7 +78,7 @@ async function loadActive() {
       await loadCategories()
     }
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   } finally {
     loading.value = false
   }
@@ -95,7 +96,7 @@ async function approveApply(item) {
     )
     await loadApplies()
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   }
 }
 
@@ -113,7 +114,7 @@ async function rejectApply(item) {
     )
     await loadApplies()
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   }
 }
 
@@ -124,7 +125,7 @@ async function approveProduct(item) {
     )
     await loadProducts()
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   }
 }
 
@@ -142,7 +143,7 @@ async function rejectProduct(item) {
     )
     await loadProducts()
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   }
 }
 
@@ -157,7 +158,7 @@ async function toggleUser(item) {
     )
     await loadUsers()
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   }
 }
 
@@ -172,7 +173,7 @@ async function toggleReview(item) {
     )
     await loadReviews()
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   }
 }
 
@@ -190,7 +191,7 @@ async function createCategory() {
 
     await loadCategories()
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   }
 }
 

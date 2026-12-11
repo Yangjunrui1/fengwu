@@ -2,6 +2,7 @@
 import { onMounted, reactive, ref } from 'vue'
 import request from '../api/request'
 import { useAuthStore } from '../stores/auth'
+import { confirmDialog, toast } from '../utils/dialog'
 
 const auth = useAuthStore()
 
@@ -30,7 +31,7 @@ async function loadData() {
     favorites.value = favoriteData
     addresses.value = addressData
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   } finally {
     loading.value = false
   }
@@ -46,7 +47,7 @@ async function removeFavorite(item) {
         (favorite) => favorite.id !== item.id
     )
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   }
 }
 
@@ -57,9 +58,9 @@ async function addToCart(item) {
       quantity: 1
     })
 
-    window.alert('已加入购物篮')
+    toast('已加入购物篮')
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   }
 }
 
@@ -79,14 +80,22 @@ async function saveAddress() {
         '/user/addresses'
     )
 
-    window.alert('地址已保存')
+    toast('地址已保存')
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   }
 }
 
 async function deleteAddress(item) {
-  if (!window.confirm('确定删除这条地址吗？')) {
+  const confirmed = await confirmDialog({
+    title: '删除地址',
+    message: '删除后不影响历史订单，但需要重新填写。确定删除吗？',
+    okText: '删除',
+    cancelText: '保留',
+    danger: true
+  })
+
+  if (!confirmed) {
     return
   }
 
@@ -97,7 +106,7 @@ async function deleteAddress(item) {
         '/user/addresses'
     )
   } catch (error) {
-    window.alert(error.message)
+    toast(error.message)
   }
 }
 

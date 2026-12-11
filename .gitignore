@@ -35,3 +35,7 @@ tmp/
 
 # 演示视频（体积较大，单独提交/上传）
 docs/roadshow.mp4
+
+# 部署产物
+deploy/.env
+deploy/*.jar

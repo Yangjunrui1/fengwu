@@ -1,0 +1,4 @@
+mysql/init
+*.sh
+.env
+*.md

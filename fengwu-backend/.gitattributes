@@ -1,2 +1,3 @@
+# 统一换行符：mvnw 保持 LF，保证 Windows 克隆后仍可执行
 /mvnw text eol=lf
 *.cmd text eol=crlf

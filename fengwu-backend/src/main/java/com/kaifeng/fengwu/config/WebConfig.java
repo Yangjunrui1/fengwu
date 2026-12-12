@@ -1,3 +1,6 @@
+/**
+ * Web 配置：CORS、静态资源映射、注册鉴权拦截器与放行路径
+ */
 package com.kaifeng.fengwu.config;
 
 import com.kaifeng.fengwu.security.AuthInterceptor;

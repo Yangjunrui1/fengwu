@@ -1,3 +1,6 @@
+/**
+ * Spring Boot 启动类，程序入口
+ */
 package com.kaifeng.fengwu;
 
 import org.springframework.boot.SpringApplication;

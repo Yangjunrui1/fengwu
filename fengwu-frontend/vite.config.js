@@ -1,3 +1,4 @@
+// Vite 配置：开发端口、/api 与 /uploads 代理到 8080、构建参数
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 

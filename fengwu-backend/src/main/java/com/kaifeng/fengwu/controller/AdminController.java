@@ -1,3 +1,6 @@
+/**
+ * 管理接口：看板、商家审核、商品审核、用户启停、评价隐藏、分类管理
+ */
 package com.kaifeng.fengwu.controller;
 
 import com.kaifeng.fengwu.common.*;

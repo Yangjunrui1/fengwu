@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 一键启动：mysql + redis + app
+# 一键启动脚本：自动切 docker 组、检查 jar、构建前端、拉起容器并等待就绪
 set -euo pipefail
 cd "$(dirname "$0")"
 

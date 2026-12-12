@@ -1,3 +1,4 @@
+// Axios 封装：统一 baseURL、附加 token、解包响应、401 自动登出
 import axios from 'axios'
 
 const request = axios.create({

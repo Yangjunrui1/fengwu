@@ -1,3 +1,4 @@
+<!-- 结算页：收货地址、商品清单、提交订单（下单成功弹窗） -->
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'

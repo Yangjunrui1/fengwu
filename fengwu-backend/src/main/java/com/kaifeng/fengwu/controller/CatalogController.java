@@ -1,3 +1,6 @@
+/**
+ * 公共查询接口：分类、轮播、概览、商品列表与详情、店铺、商品评价
+ */
 package com.kaifeng.fengwu.controller;
 
 import com.kaifeng.fengwu.common.ApiResponse;

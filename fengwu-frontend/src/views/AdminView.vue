@@ -1,3 +1,4 @@
+<!-- 管理后台：看板、商家审核、商品审核、用户管理、评价管理、分类管理 -->
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
 import request from '../api/request'

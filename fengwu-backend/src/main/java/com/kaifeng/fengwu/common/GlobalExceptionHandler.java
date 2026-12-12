@@ -1,3 +1,6 @@
+/**
+ * 全局异常处理：业务异常、参数校验、404、500 统一转响应体
+ */
 package com.kaifeng.fengwu.common;
 
 import org.slf4j.Logger;

@@ -1,3 +1,4 @@
+<!-- 全局弹窗与轻提示的渲染层（Teleport 到 body，含过渡动画） -->
 <script setup>
 import { computed } from 'vue'
 import { dialogState, dismissToast, settleModal } from '../utils/dialog'

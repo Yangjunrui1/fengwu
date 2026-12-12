@@ -1,3 +1,6 @@
+/**
+ * JWT 签发与解析（HS256，含用户 id 与角色，12 小时有效）
+ */
 package com.kaifeng.fengwu.security;
 
 import org.springframework.beans.factory.annotation.Value;

@@ -1,3 +1,4 @@
+<!-- 商家工作台：经营概览、商品管理、订单履约、评价回复、店铺设置 -->
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
 import request from '../api/request'

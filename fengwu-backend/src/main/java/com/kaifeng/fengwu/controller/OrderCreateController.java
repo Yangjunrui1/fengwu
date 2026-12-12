@@ -1,3 +1,6 @@
+/**
+ * 下单接口：校验地址与库存、按店铺拆单、事务内扣库存并清购物车
+ */
 package com.kaifeng.fengwu.controller;
 
 import com.kaifeng.fengwu.common.ApiResponse;

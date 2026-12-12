@@ -1,3 +1,4 @@
+<!-- 登录与注册页（同页切换），含演示账号一键填入 -->
 <script setup>
 import { reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'

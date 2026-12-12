@@ -1,3 +1,4 @@
+<!-- 站头：印章 logo、角色导航、内联搜索（热词/最近）、昼夜切换、购物篮 -->
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'

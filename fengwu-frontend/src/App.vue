@@ -1,3 +1,4 @@
+<!-- 应用外壳：站头 + RouterView + 窗棂分隔 + 页脚 + 全局弹窗 -->
 <script setup>
 import { onBeforeUnmount, onMounted } from 'vue'
 import { useRouter } from 'vue-router'

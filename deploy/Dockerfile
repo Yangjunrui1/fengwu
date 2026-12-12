@@ -1,3 +1,4 @@
+# Dockerfile：后端镜像，基于 temurin-17-jre，非 root 运行并带健康检查
 FROM eclipse-temurin:17-jre-jammy
 
 ENV TZ=Asia/Shanghai \

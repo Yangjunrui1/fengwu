@@ -1,3 +1,6 @@
+/**
+ * 启动时初始化 18 个演示账号（BCrypt 加密，已存在则跳过）
+ */
 package com.kaifeng.fengwu;
 
 import org.springframework.boot.CommandLineRunner;

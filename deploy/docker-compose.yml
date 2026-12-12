@@ -1,3 +1,4 @@
+# Compose 编排：mysql / redis / app / frontend 四个服务与数据卷
 name: fengwu
 
 services:

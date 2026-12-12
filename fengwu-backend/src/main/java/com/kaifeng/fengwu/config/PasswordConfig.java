@@ -1,3 +1,6 @@
+/**
+ * 声明 BCryptPasswordEncoder Bean
+ */
 package com.kaifeng.fengwu.config;
 
 import org.springframework.context.annotation.Bean;

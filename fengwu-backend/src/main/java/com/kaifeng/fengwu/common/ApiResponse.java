@@ -1,3 +1,6 @@
+/**
+ * 统一响应体 {code, message, data} 与成功/失败工厂方法
+ */
 package com.kaifeng.fengwu.common;
 
 public record ApiResponse<T>(

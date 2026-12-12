@@ -1,3 +1,4 @@
+-- 容器初始化建表脚本（14 张表，首行声明 utf8mb4）
 SET NAMES utf8mb4;
 SET character_set_client = utf8mb4;
 

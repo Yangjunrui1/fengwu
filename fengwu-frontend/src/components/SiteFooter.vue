@@ -1,3 +1,4 @@
+<!-- 页脚：品牌、分类导航、个人服务、课程说明与版权 -->
 <template>
   <footer class="site-footer">
     <div class="container footer-grid">

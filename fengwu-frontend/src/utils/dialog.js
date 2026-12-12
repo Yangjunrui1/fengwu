@@ -1,3 +1,4 @@
+// 全局提示与弹窗的状态与方法：toast / confirmDialog / successDialog
 import { reactive } from 'vue'
 
 /**

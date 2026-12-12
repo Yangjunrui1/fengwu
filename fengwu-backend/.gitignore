@@ -1,3 +1,4 @@
+# 后端忽略项：Maven 构建产物与 IDE 配置
 HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar

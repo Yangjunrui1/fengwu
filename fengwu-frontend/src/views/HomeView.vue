@@ -1,3 +1,4 @@
+<!-- 首页：Hero、分类入口、汴河地图、节气、精选商品与品牌故事 -->
 <script setup>
 import { onMounted, ref } from 'vue'
 import request from '../api/request'

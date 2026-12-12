@@ -1,3 +1,4 @@
+// 路由表与守卫：登录校验、角色校验、标题滚动行为
 import { createRouter, createWebHistory } from 'vue-router'
 
 import HomeView from '../views/HomeView.vue'

@@ -1,3 +1,4 @@
+<!-- 宋式窗棂分隔条，用于页脚上方装饰 -->
 <script setup>
 defineProps({
   tone: {

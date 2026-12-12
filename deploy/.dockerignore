@@ -1,3 +1,4 @@
+# Docker 构建忽略清单，避免把初始化 SQL 与脚本打进镜像
 mysql/init
 *.sh
 .env

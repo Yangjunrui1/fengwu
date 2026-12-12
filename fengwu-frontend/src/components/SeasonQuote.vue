@@ -1,3 +1,4 @@
+<!-- 节气卡与《东京梦华录》竖排引文，按日期推荐时令商品 -->
 <script setup>
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'

@@ -1,3 +1,6 @@
+/**
+ * 业务异常（带错误码与提示语），用于库存不足、未授权等场景
+ */
 package com.kaifeng.fengwu.common;
 
 import org.springframework.http.HttpStatus;

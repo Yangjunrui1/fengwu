@@ -1,3 +1,4 @@
+// 应用入口：创建 Vue 实例、挂载 Pinia/Router、读取主题偏好
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import App from './App.vue'

@@ -1,3 +1,4 @@
+-- 建表脚本：用户、店铺、商品、订单、评价等 14 张表及索引
 CREATE TABLE IF NOT EXISTS users (
     id BIGINT PRIMARY KEY AUTO_INCREMENT,
     username VARCHAR(50) NOT NULL UNIQUE,

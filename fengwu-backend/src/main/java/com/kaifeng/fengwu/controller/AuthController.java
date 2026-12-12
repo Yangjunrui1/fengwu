@@ -1,3 +1,6 @@
+/**
+ * 认证接口：注册、登录、退出、当前用户
+ */
 package com.kaifeng.fengwu.controller;
 
 import com.kaifeng.fengwu.common.ApiResponse;

@@ -1,3 +1,4 @@
+<!-- 商品卡：封面、产地标签与小印、非遗角标、评分、标签、价格与快捷加购 -->
 <script setup>
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'

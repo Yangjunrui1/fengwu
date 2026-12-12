@@ -1,3 +1,4 @@
+<!-- 风物市集：关键词/分类/排序筛选、筛选条件、骨架屏与分页 -->
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'

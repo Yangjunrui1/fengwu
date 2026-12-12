@@ -1,3 +1,6 @@
+/**
+ * 个人资料接口：查看与修改资料、修改密码
+ */
 package com.kaifeng.fengwu.controller;
 
 import com.kaifeng.fengwu.common.ApiResponse;

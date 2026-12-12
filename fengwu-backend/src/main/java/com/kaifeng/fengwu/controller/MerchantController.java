@@ -1,3 +1,6 @@
+/**
+ * 商家接口：经营概览、店铺信息、商品增改与提交审核、发货、评价回复
+ */
 package com.kaifeng.fengwu.controller;
 
 import com.kaifeng.fengwu.common.*;

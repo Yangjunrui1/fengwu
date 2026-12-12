@@ -1,3 +1,4 @@
+<!-- 个人中心：资料修改、地址簿、收藏列表 -->
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
 import request from '../api/request'

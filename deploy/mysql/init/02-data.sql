@@ -1,3 +1,4 @@
+-- 容器初始化种子数据（分类/店铺/商品/订单/评价，首行声明 utf8mb4）
 SET NAMES utf8mb4;
 SET character_set_client = utf8mb4;
 

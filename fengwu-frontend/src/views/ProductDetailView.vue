@@ -1,3 +1,4 @@
+<!-- 商品详情：大图与购买区、风物记、评价区（评分分布与掌柜回复） -->
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'

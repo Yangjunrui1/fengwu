@@ -1,3 +1,4 @@
+# 应用配置：端口、数据源、Jackson 时区、上传限制、JWT 密钥与有效期
 server:
   port: ${SERVER_PORT:8080}
 

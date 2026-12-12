@@ -1,3 +1,4 @@
+-- 种子数据：分类、店铺、25 件商品、演示订单与 74 条评价
 INSERT IGNORE INTO categories
 (id, name, icon, description, sort_order, enabled)
 VALUES

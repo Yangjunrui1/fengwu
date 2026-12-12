@@ -1,3 +1,6 @@
+/**
+ * 购物车与收藏接口：加购、改数量、删除、收藏列表
+ */
 package com.kaifeng.fengwu.controller;
 
 import com.kaifeng.fengwu.common.ApiResponse;

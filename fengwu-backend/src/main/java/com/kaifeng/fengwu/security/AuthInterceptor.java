@@ -1,3 +1,6 @@
+/**
+ * 登录拦截器：校验 token、解析角色、按接口前缀做权限控制
+ */
 package com.kaifeng.fengwu.security;
 
 import jakarta.servlet.http.HttpServletRequest;

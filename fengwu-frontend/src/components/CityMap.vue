@@ -1,3 +1,4 @@
+<!-- 汴河手绘地图（纯 SVG）：七处地标可点，按产地跳转筛选 -->
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'

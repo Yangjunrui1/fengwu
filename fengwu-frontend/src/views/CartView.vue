@@ -1,3 +1,4 @@
+<!-- 购物车：勾选、改数量、删除、合计小票与去结算 -->
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'

@@ -1,3 +1,4 @@
+// Pinia 登录态：token/user 持久化，登录、退出、刷新用户信息
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { api } from '../api/request'
